@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="$lang$">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$pagetitle$ · Regulatory Wikis</title>
+<style>
+:root { color-scheme: light; --ink:#202122; --muted:#54595d; --line:#a2a9b1; --blue:#36c; }
+* { box-sizing:border-box; }
+html { scroll-padding-top:2rem; }
+body { margin:0; color:var(--ink); background:#fff; font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+a { color:var(--blue); text-decoration:none; overflow-wrap:anywhere; }
+a:hover { text-decoration:underline; }
+a:focus-visible,summary:focus-visible { outline:3px solid #36c; outline-offset:4px; }
+.skip { position:absolute; left:1rem; top:-10rem; background:white; padding:1rem; z-index:2; }
+.skip:focus { top:1rem; }
+.masthead { border-bottom:1px solid #eaecf0; padding:1.15rem 3rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.brand { color:var(--ink); font:1.55rem Georgia,"Times New Roman",serif; }
+.masthead nav { display:flex; gap:1.5rem; font-size:.875rem; }
+.layout { max-width:1530px; margin:auto; display:grid; grid-template-columns:245px minmax(0,960px); gap:3.5rem; padding:2.5rem 3rem 5rem; }
+.contents { position:sticky; top:1.5rem; align-self:start; max-height:calc(100vh - 3rem); overflow:auto; font-size:.875rem; padding-right:.7rem; }
+.contents summary { font-weight:650; cursor:pointer; padding-bottom:.7rem; border-bottom:1px solid #eaecf0; }
+.contents ul { list-style:none; padding-left:0; }
+.contents ul ul { padding-left:1rem; }
+.contents li { margin:.6rem 0; line-height:1.45; }
+.contents a { display:block; }
+main { min-width:0; }
+h1,h2,h3,h4,h5,h6 { line-height:1.3; scroll-margin-top:1rem; }
+h1 { font:normal clamp(2rem,3vw,2.65rem)/1.2 Georgia,"Times New Roman",serif; margin:0 0 1rem; }
+.article-tabs { border-top:1px solid var(--line); border-bottom:1px solid #c8ccd1; display:flex; justify-content:space-between; gap:1rem; padding:.6rem 0; margin-bottom:1.5rem; font-size:.875rem; }
+.article-tabs span { font-weight:600; }
+h2 { font:normal 1.8rem/1.3 Georgia,"Times New Roman",serif; border-bottom:1px solid var(--line); padding-bottom:.35rem; margin:2rem 0 .8rem; }
+h3 { font-size:1.2rem; margin:1.5rem 0 .7rem; }
+p { margin:.85rem 0; }
+li { margin:.35rem 0; }
+img { max-width:100%; height:auto; }
+table { display:block; width:100%; overflow-x:auto; border-collapse:collapse; font-size:.94rem; margin:1.5rem 0; }
+th,td { border:1px solid var(--line); padding:.65rem .8rem; vertical-align:top; min-width:110px; }
+th { background:#eaecf0; text-align:left; }
+tr:nth-child(even) td { background:#f8f9fa; }
+blockquote { border-left:3px solid #c8ccd1; margin:1rem 0; padding-left:1rem; }
+pre { overflow:auto; background:#f8f9fa; padding:1rem; }
+footer { border-top:1px solid #c8ccd1; margin-top:3rem; padding-top:1rem; font-size:.875rem; color:var(--muted); }
+@media(max-width:900px) { .masthead { padding:1rem 1.5rem; } .layout { display:block; padding:1.5rem; } .contents { position:static; max-height:none; margin-bottom:2rem; padding:0; } .contents ul { columns:2; column-gap:2rem; } .contents ul ul { columns:1; } .contents li { break-inside:avoid; } }
+@media(max-width:540px) { body { font-size:16px; } .masthead { align-items:flex-start; flex-direction:column; } .layout { padding:1.25rem; } .contents ul { columns:1; } h2 { font-size:1.55rem; } }
+@media print { .masthead,.contents,.article-tabs,.skip { display:none; } .layout { display:block; padding:0; } body { font-size:11pt; } table { display:table; font-size:9pt; } a { color:inherit; } h2,h3 { break-after:avoid; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#article">Skip to article</a>
+<header class="masthead"><a class="brand" href="./index.html">Regulatory Wikis</a><nav aria-label="Site"><a href="https://github.com/Jigyasa3/Regulatory_wikis">GitHub repository</a></nav></header>
+<div class="layout">
+<aside class="contents" aria-label="Contents"><details open><summary>Contents</summary><a href="#article" style="margin-top:1rem">Beginning</a>$table-of-contents$</details></aside>
+<main id="article">
+<h1>$title$</h1>
+<div class="article-tabs"><span>Article</span><a href="https://github.com/Jigyasa3/Regulatory_wikis/tree/main/sources">Source documents</a></div>
+$body$
+<footer>Regulatory Wikis · An independent reference project. Not affiliated with Wikipedia.</footer>
+</main>
+</div>
+<script>
+// Keep the article close to the top on phones; the contents remain expandable.
+if (window.matchMedia('(max-width:900px)').matches) {
+  document.querySelector('.contents details').open = false;
+}
+</script>
+</body>
+</html>
